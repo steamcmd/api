@@ -5,7 +5,10 @@ load('ext://restart_process', 'docker_build_with_restart')
 load('ext://uibutton', 'cmd_button')
 
 # Allowed clusters
-allow_k8s_contexts('minikube')
+allow_k8s_contexts([
+    'minikube',
+    'homelab'
+])
 
 # Define the container builds for each microservice
 docker_build_with_restart(
