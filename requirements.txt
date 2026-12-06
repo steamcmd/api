@@ -15,3 +15,5 @@ gevent
 celery
 celery-singleton
 flower
+# kombu's redis transport imports packaging, but it's only declared under kombu's "redis" extra
+packaging
