@@ -2,11 +2,11 @@
 FROM python:3.13-slim
 
 # Set environment variables
-ENV USER steamcmd
-ENV HOME /data
+ENV USER=steamcmd
+ENV HOME=/data
 
-ENV PORT 8000
-ENV WORKERS 4
+ENV PORT=8000
+ENV WORKERS=4
 
 ################## BEGIN INSTALLATION ######################
 
