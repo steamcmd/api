@@ -3,7 +3,7 @@ semver
 logfmter
 
 ## web
-fastapi[standard]
+fastapi
 redis
 minio
 
