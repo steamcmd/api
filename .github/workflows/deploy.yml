@@ -1,6 +1,9 @@
 ---
 name: Deploy
 on:
+  push:
+    branches:
+      - main
   release:
     types:
       - created
@@ -11,8 +14,10 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Set Version Tag
+        if: github.event_name == 'release'
         run: echo "API_TAG=$(echo $GITHUB_REF | awk -F '/' '{print $NF}')" >> $GITHUB_ENV
       - name: Check Tag Convention
+        if: github.event_name == 'release'
         run: '[[ "${API_TAG:0:1}" == "v" ]] || exit 1'
 
   build-image:
@@ -22,6 +27,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - name: Parse API Version
+        if: github.event_name == 'release'
         run: echo "API_VERSION=$(echo $GITHUB_REF | awk -F '/' '{print $NF}' | cut -c 2-)" >> $GITHUB_ENV
       - name: Docker Login
         run: |
@@ -31,6 +37,7 @@ jobs:
         run: docker build -t steamcmd/api:latest -t ghcr.io/steamcmd/api:latest .
       # deploy
       - name: Tag Image
+        if: github.event_name == 'release'
         run: |
           docker tag steamcmd/api:latest steamcmd/api:$API_VERSION
           docker tag ghcr.io/steamcmd/api:latest ghcr.io/steamcmd/api:$API_VERSION
