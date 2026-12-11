@@ -34,8 +34,8 @@ cache. The **Job** service and the Redis cache are both optional but are both re
 if you want to run the **Job** service.
 
 Details on how the official API is hosted can be found in the
-[platform](https://github.com/steamcmd/platform) repository. This repository contains
-all the infrastructure as code that is used to deploy the API on a Kubernetes cluster.
+[server](https://github.com/steamcmd/server) repository. This repository contains
+all the infrastructure as code that is used to deploy the API on a Linux server.
 
 See the [Development](#development) section for more information on running
 the API and Job services directly via Python.
