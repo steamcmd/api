@@ -10,6 +10,7 @@ minio
 ## steam
 steam[client]
 gevent
+websocket-client
 
 ## job
 celery

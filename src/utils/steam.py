@@ -1,7 +1,7 @@
 import gevent
 import logging
 import requests
-from steam.client import SteamClient
+from utils.steam_websocket import WebSocketSteamClient
 
 
 def init_client():
@@ -11,7 +11,7 @@ def init_client():
     """
 
     logging.debug("Connecting via steamclient to steam api")
-    client = SteamClient()
+    client = WebSocketSteamClient()
     client.anonymous_login()
     client.verbose_debug = False
 
